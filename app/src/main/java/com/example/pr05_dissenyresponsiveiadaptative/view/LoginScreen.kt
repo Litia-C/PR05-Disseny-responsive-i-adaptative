@@ -10,20 +10,35 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.pr05_dissenyresponsiveiadaptative.R
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import org.w3c.dom.Text
 
 
 @Composable
 fun LoginScreen(navController: NavController){
+    var nombre by remember { mutableStateOf("") }
+    var contraseña by remember { mutableStateOf("") }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -48,12 +63,40 @@ fun LoginScreen(navController: NavController){
             Text(
                 text = "Login ultra épico"
             )
-            Box(
 
-            )
-            {
 
-            }
+        }
+        Box(
+            modifier = Modifier
+                .padding(20.dp)
+        )
+        {
+
+
         }
     }
+}
+@Composable
+fun OutlinedTextLabel(label: String){
+    Text(
+        modifier = Modifier,
+        text = label,
+        textAlign = TextAlign.Center,
+    )
+}
+
+@Composable
+fun formBlock(label: String, info: String){
+    OutlinedTextField(
+        modifier = Modifier
+            .padding(10.dp),
+        value = info,
+        onValueChange = { info = it },
+        label = {
+            OutlinedTextLabel(label = "Nombre")
+        },
+        placeholder = { Text( text = "Introduce tu nombre")},
+
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
+    )
 }
