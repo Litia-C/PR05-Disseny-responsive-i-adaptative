@@ -8,29 +8,17 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.example.pr05_dissenyresponsiveiadaptative.Routes
-
+import androidx.navigation.NavHost
 @Composable
 fun EntryPoint(navigationController: NavController) {
     NavHost(
         navController = navigationController as NavHostController,
-        startDestination = Routes.menu.route
+        startDestination = Routes.login.route
     )
     {
-        //Ruta pantalla del menú
+        //Ruta pantalla del login
     composable(Routes.login.route) { LoginScreen(navigationController) }
-        /*composable(
-            Routes.game.route,
-            arguments = listOf(
-                navArgument("dif") {type = NavType.StringType},
-                navArgument("dif") {})
-        ) { backStackEntry ->
-            GameScreen(
-                navigationController,
-                backStackEntry.arguments?.getString("dif")
-            )
-        }*/
-        //Ruta pantalla de resultados
-    composable(Routes.score.route) { ScoreScreen(navigationController) }
+
     }
 
 }
