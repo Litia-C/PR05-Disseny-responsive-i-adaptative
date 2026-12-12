@@ -1,5 +1,6 @@
 package com.example.pr05_dissenyresponsiveiadaptative.view
 
+import android.icu.text.IDNA
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ import com.example.pr05_dissenyresponsiveiadaptative.R
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.remote.creation.dsl.length
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -86,6 +88,9 @@ fun LoginScreen(navController: NavController){
         )
         {
             Column() {
+                Text(
+                    text = nombre
+                )
                 FormBlock(
                     label = "Nombre",
                     placeholder = "Introduce tu nombre completo",
@@ -114,7 +119,13 @@ fun LoginScreen(navController: NavController){
                     onInfoChange =  {telefono = it},
                     BlockKeyboardType = KeyboardType.Phone
                 )
-
+                FormBlock(
+                    label = "Nombre de usuario",
+                    placeholder = "Introduce tu nombre de usuario",
+                    info = nickname,
+                    onInfoChange =  {nickname = it},
+                    BlockKeyboardType = KeyboardType.Unspecified
+                )
                 FormBlock(
                     label = "Contraseña",
                     placeholder = "Introduce tu contraseña",
@@ -134,7 +145,7 @@ fun LoginScreen(navController: NavController){
                         .fillMaxWidth()
                         .padding(20.dp),
                     onClick = {
-                        navController.navigate(Routes.confirmation.route)
+                        navController.navigate(Routes.confirmation.createRoute(nickname))
                     }
                 ){
                     Text(text = "Registrarse")
@@ -167,7 +178,10 @@ fun FormBlock(label: String,
             .fillMaxWidth()
             .padding(10.dp),
         value = tempValue,
-        onValueChange = { tempValue = it },
+        onValueChange = {
+            tempValue = it
+            onInfoChange(it)
+        },
         label = {
             OutlinedTextLabel(label = label)
         },

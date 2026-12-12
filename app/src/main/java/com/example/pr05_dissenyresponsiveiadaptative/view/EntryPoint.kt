@@ -19,8 +19,18 @@ fun EntryPoint(navigationController: NavController) {
         //Ruta pantalla del login
         composable(Routes.login.route) { LoginScreen(navigationController) }
 
-        composable(Routes.confirmation.route) { ConfirmationScreen(navigationController) }
-
+        composable(
+            Routes.confirmation.route,
+            arguments = listOf(
+                navArgument("nickname") {type = NavType.StringType},
+                navArgument("nickname"){}
+            )
+        )
+        { backStackEntry ->
+            ConfirmationScreen(
+                navigationController,
+                backStackEntry.arguments?.getString("nickname").orEmpty()
+            ) }
     }
 
 }

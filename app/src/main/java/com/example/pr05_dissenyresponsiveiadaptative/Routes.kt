@@ -5,5 +5,7 @@ package com.example.pr05_dissenyresponsiveiadaptative
 sealed class Routes(val route: String) {
     // Ruta de la pantalla del menú
     object login : Routes("login")
-    object confirmation: Routes("confirmation")
+    object confirmation: Routes("confirmation/{nickname}"){
+        fun createRoute(nickname: String) = "confirmation/$nickname"
+    }
 }
