@@ -29,7 +29,9 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import org.w3c.dom.Text
@@ -71,6 +73,12 @@ fun LoginScreen(navController: NavController){
                 .padding(20.dp)
         )
         {
+            FormBlock(
+                label = "Nombre",
+                placeholder = "Introduce tu nombre",
+                info = nombre,
+                onInfoChange = {nombre = it}
+                )
 
 
         }
@@ -86,16 +94,21 @@ fun OutlinedTextLabel(label: String){
 }
 
 @Composable
-fun formBlock(label: String, info: String){
+fun FormBlock(label: String,
+              placeholder: String,
+              info: String,
+              onInfoChange: (String) -> Unit
+        ){
+    var tempValue by rememberSaveable { mutableStateOf(info) }
     OutlinedTextField(
         modifier = Modifier
             .padding(10.dp),
-        value = info,
-        onValueChange = { info = it },
+        value = tempValue,
+        onValueChange = { tempValue = it },
         label = {
-            OutlinedTextLabel(label = "Nombre")
+            OutlinedTextLabel(label = label)
         },
-        placeholder = { Text( text = "Introduce tu nombre")},
+        placeholder = { Text( text = placeholder)},
 
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
     )
