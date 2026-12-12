@@ -17,7 +17,9 @@ fun EntryPoint(navigationController: NavController) {
     )
     {
         //Ruta pantalla del login
-    composable(Routes.login.route) { LoginScreen(navigationController) }
+        composable(Routes.login.route) { LoginScreen(navigationController) }
+
+        composable(Routes.confirmation.route) { ConfirmationScreen(navigationController) }
 
     }
 

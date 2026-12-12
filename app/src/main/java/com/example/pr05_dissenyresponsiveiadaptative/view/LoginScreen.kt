@@ -1,6 +1,7 @@
 package com.example.pr05_dissenyresponsiveiadaptative.view
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -26,6 +28,8 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.pr05_dissenyresponsiveiadaptative.R
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,17 +38,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
+import com.example.pr05_dissenyresponsiveiadaptative.Routes
 import org.w3c.dom.Text
 
 
 @Composable
 fun LoginScreen(navController: NavController){
     var nombre by remember { mutableStateOf("") }
+    var fechaNacimiento by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
+    var telefono by remember { mutableStateOf("") }
+    var nickname by remember { mutableStateOf("") }
     var contraseña by remember { mutableStateOf("") }
+    var contraseñaConfirm by remember { mutableStateOf("") }
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(20.dp)
+            .verticalScroll(rememberScrollState())
     ) {
         Row(
             modifier = Modifier
@@ -73,12 +85,61 @@ fun LoginScreen(navController: NavController){
                 .padding(20.dp)
         )
         {
-            FormBlock(
-                label = "Nombre",
-                placeholder = "Introduce tu nombre",
-                info = nombre,
-                onInfoChange = {nombre = it}
+            Column() {
+                FormBlock(
+                    label = "Nombre",
+                    placeholder = "Introduce tu nombre completo",
+                    info = nombre,
+                    onInfoChange = { nombre = it },
+                    BlockKeyboardType = KeyboardType.Unspecified
                 )
+                FormBlock(
+                    label = "Fecha nacimiento",
+                    placeholder = "XX-XX-XXXX",
+                    info = fechaNacimiento,
+                    onInfoChange =  {fechaNacimiento = it},
+                    BlockKeyboardType = KeyboardType.Number
+                )
+                FormBlock(
+                    label = "E-mail",
+                    placeholder = "nombre@dominio.com",
+                    info = email,
+                    onInfoChange =  {email = it},
+                    BlockKeyboardType = KeyboardType.Email
+                )
+                FormBlock(
+                    label = "Teléfono",
+                    placeholder = "Introduce tu número de teléfono",
+                    info = telefono,
+                    onInfoChange =  {telefono = it},
+                    BlockKeyboardType = KeyboardType.Phone
+                )
+
+                FormBlock(
+                    label = "Contraseña",
+                    placeholder = "Introduce tu contraseña",
+                    info = contraseña,
+                    onInfoChange = { contraseña = it },
+                    BlockKeyboardType = KeyboardType.Password
+                )
+                FormBlock(
+                    label = "Confirmar contraseña",
+                    placeholder = "Repite tu contraseña",
+                    info = contraseñaConfirm,
+                    onInfoChange =  {contraseñaConfirm = it},
+                    BlockKeyboardType = KeyboardType.Password
+                )
+                Button(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    onClick = {
+                        navController.navigate(Routes.confirmation.route)
+                    }
+                ){
+                    Text(text = "Registrarse")
+                }
+            }
 
 
         }
@@ -97,19 +158,24 @@ fun OutlinedTextLabel(label: String){
 fun FormBlock(label: String,
               placeholder: String,
               info: String,
-              onInfoChange: (String) -> Unit
+              onInfoChange: (String) -> Unit,
+              BlockKeyboardType: KeyboardType
         ){
     var tempValue by rememberSaveable { mutableStateOf(info) }
     OutlinedTextField(
         modifier = Modifier
+            .fillMaxWidth()
             .padding(10.dp),
         value = tempValue,
         onValueChange = { tempValue = it },
         label = {
             OutlinedTextLabel(label = label)
         },
-        placeholder = { Text( text = placeholder)},
-
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
+        placeholder = { Text(
+            text = placeholder,
+            fontSize = 12.sp
+        )},
+        maxLines = 1,
+        keyboardOptions = KeyboardOptions(keyboardType = BlockKeyboardType)
     )
 }
